@@ -6,5 +6,7 @@ export default defineConfig({
     { command: 'npx vite gomoku --host 127.0.0.1 --port 3100 --strictPort', url: 'http://127.0.0.1:3100', reuseExistingServer: false },
     { command: 'npx vite shooter --host 127.0.0.1 --port 3101 --strictPort', url: 'http://127.0.0.1:3101', reuseExistingServer: false },
     { command: 'npx vite survivor --host 127.0.0.1 --port 3102 --strictPort', url: 'http://127.0.0.1:3102', reuseExistingServer: false },
+    { command: 'npx vite dodger --host 127.0.0.1 --port 3103 --strictPort', url: 'http://127.0.0.1:3103', reuseExistingServer: false },
+    { command: 'npx vite aftermark --host 127.0.0.1 --port 3104 --strictPort', url: 'http://127.0.0.1:3104', reuseExistingServer: false },
   ],
 });

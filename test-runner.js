@@ -4,3 +4,5 @@ import './gomoku/src/hard-ai.test.js';
 import './gomoku/src/opening-book.test.js';
 import './shooter/src/model.test.js';
 import './survivor/src/model.test.js';
+import './dodger/src/model.test.js';
+import './aftermark/src/model.test.js';

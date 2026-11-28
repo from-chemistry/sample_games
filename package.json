@@ -6,12 +6,16 @@
   "workspaces": [
     "gomoku",
     "shooter",
-    "survivor"
+    "survivor",
+    "dodger",
+    "aftermark"
   ],
   "scripts": {
     "gomoku": "npm run dev --workspace @arcade/gomoku",
     "shooter": "npm run dev --workspace @arcade/shooter",
     "survivor": "npm run dev --workspace @arcade/survivor",
+    "dodger": "npm run dev --workspace @arcade/dodger",
+    "aftermark": "npm run dev --workspace @arcade/aftermark",
     "build": "npm run build --workspaces",
     "deploy": "node infra/deploy.mjs",
     "verify:deployment": "node infra/verify.mjs",

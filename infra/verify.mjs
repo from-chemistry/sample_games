@@ -15,7 +15,7 @@ async function files(directory) {
   }))).flat();
 }
 
-for (const app of ['gomoku', 'shooter', 'survivor']) {
+for (const app of ['gomoku', 'shooter', 'survivor', 'dodger', 'aftermark']) {
   const origin = `https://${app}.dev.kupac.org`;
   const root = path.join(app, 'dist');
   for (const filename of await files(root)) {

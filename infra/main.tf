@@ -12,7 +12,7 @@ provider "aws" {
 }
 
 locals {
-  apps = toset(["gomoku", "shooter", "survivor"])
+  apps = toset(["gomoku", "shooter", "survivor", "dodger", "aftermark"])
 }
 
 data "aws_route53_zone" "public" {

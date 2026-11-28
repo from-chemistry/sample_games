@@ -1,6 +1,6 @@
 # Signal Arcade
 
-React + Vite をベースにした、個別に起動できる3つのブラウザゲームです。
+React + Vite をベースにした、個別に起動できる5つのブラウザゲームです。
 
 ## 公開URL
 
@@ -9,6 +9,8 @@ React + Vite をベースにした、個別に起動できる3つのブラウザ
 | 五目並べ | https://gomoku.dev.kupac.org |
 | STARFALL | https://shooter.dev.kupac.org |
 | WILDBLOOM | https://survivor.dev.kupac.org |
+| SIDEWIND | https://dodger.dev.kupac.org |
+| AFTERMARK | https://aftermark.dev.kupac.org |
 
 STARFALLの[デバッグ用開始位置一覧](https://shooter.dev.kupac.org/debug)も公開版で利用できます。AWSへの公開・再デプロイは[公開手順](infra/README.md)を参照してください。
 
@@ -22,6 +24,8 @@ npm install
 npm run gomoku    # 五目並べ
 npm run shooter   # 縦型STG「STARFALL」
 npm run survivor  # 3Dサバイバル「WILDBLOOM」
+npm run dodger    # 左右回避「SIDEWIND」
+npm run aftermark # 見えない一手の○×「AFTERMARK」
 ```
 
 いずれも **http://localhost:3000** で起動します。同じポートを使用するため、切り替えるときは実行中のサーバーを `Ctrl+C` で終了してください。ポート使用中は別ポートへ自動変更せずエラーにします。
@@ -94,6 +98,34 @@ Three.jsで描画する、斜め上から見下ろした低ポリゴン3Dサバ�
 
 STGと3Dサバイバルは、ウィンドウがフォーカスを失うと自動で一時停止します。
 
+### dodger / SIDEWIND
+
+流れてくる障害物を左右にかわし、できるだけ遠くまで進むレーン回避ゲームです。5つのレーンを使い、障害物のない場所へ自機を移動させます。速度は18秒ごとに上がり、後半ほど同時に現れる障害物が増えます。
+
+| 操作 | キー |
+| --- | --- |
+| 左右移動 | A / D、または ← / → |
+| 一時停止・再開 | P / Esc / 画面のボタン |
+| タッチ操作 | 画面下部の LEFT / RIGHT ボタン |
+
+- 障害物にぶつかると航行終了です。連続して障害物を回避すると、回避ボーナスが増えていきます。
+- スコアの自己ベストはブラウザに保存します。
+- ウィンドウがフォーカスを失うと自動で一時停止します。
+
+### aftermark / AFTERMARK
+
+相手の直前の一手だけが見えない、変則ルールの○×ゲームです。あなたはX、相手役はOを置きます。相手役がOを置いた次のあなたの番では、そのOが1つだけ盤面から消えます。
+
+| 状況 | 挙動 |
+| --- | --- |
+| 見えている空きマスを選ぶ | Xを置いて相手の番へ |
+| 見えている印のマスを選ぶ | 何も起きず、あなたの番のまま |
+| 見えない直前のOのマスを選ぶ | Xは置かれず、あなたの手番が終了 |
+
+- 相手役は勝てる手を優先し、次にあなたの勝ち筋を防ぐように手を選びます。
+- 3つ並べた場合、または引き分け時は隠されたOも表示して結果を知らせます。
+- 対戦記録（勝・敗・分）はブラウザに保存します。
+
 ## 構成
 
 ```text
@@ -111,6 +143,10 @@ playwright.config.js     # ブラウザテスト設定
 │   ├── src/             # React UI、Three.js描画、独立したゲームモデル、テスト
 │   ├── docs/            # 難易度評価・保存済み測定結果
 │   └── tools/           # 難易度計測・保存済み攻略記録
+├── dodger/
+│   └── src/             # React UI、独立したレーン回避ゲームモデル、テスト
+├── aftermark/
+│   └── src/             # React UI、隠し手ルールと対戦AI、テスト
 └── infra/               # AWS Terraform、デプロイ・公開内容の検証
 ```
 
@@ -120,14 +156,14 @@ playwright.config.js     # ブラウザテスト設定
 
 ```sh
 npm test                 # AI・戦闘・強化・ステージ遷移のロジックテスト
-npm run build            # 3作品の本番ビルド。各ディレクトリの dist/ に出力
+npm run build            # 5作品の本番ビルド。各ディレクトリの dist/ に出力
 
 # 初回のみ、テスト用ブラウザを取得
 npx playwright install chromium
 npm run test:browser     # デスクトップ・モバイル幅の操作確認
 ```
 
-ブラウザテストは3100・3101・3102番ポートで専用サーバーを自動起動・終了します。スクリーンショットは `test-results/` に出力します。Phaser / Three.jsを含むビルドではViteの500kB超のチャンク警告が出ますが、ビルド自体は成功します。
+ブラウザテストは3100〜3104番ポートで専用サーバーを自動起動・終了します。スクリーンショットは `test-results/` に出力します。Phaser / Three.jsを含むビルドではViteの500kB超のチャンク警告が出ますが、ビルド自体は成功します。
 
 実装に使用したAPIの参考： [Phaser Scene](https://docs.phaser.io/api-documentation/class/scene)、[Phaser Scale](https://docs.phaser.io/api-documentation/namespace/scale)、[Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer)。
 

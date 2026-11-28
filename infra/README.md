@@ -7,6 +7,8 @@
 | 五目並べ | https://gomoku.dev.kupac.org |
 | STARFALL | https://shooter.dev.kupac.org |
 | WILDBLOOM | https://survivor.dev.kupac.org |
+| SIDEWIND | https://dodger.dev.kupac.org |
+| AFTERMARK | https://aftermark.dev.kupac.org |
 
 AWSアカウントは`366950153268`、バケットは東京リージョンです。証明書は指定のus-east-1の`*.dev.kupac.org`用ACM証明書を使用します。S3のパブリックアクセスはブロックし、各ディストリビューションのOACに読み取りだけを許可します。日本を含む`PriceClass_200`を使用します。
 
@@ -22,7 +24,7 @@ npm ci
 npm run deploy
 ```
 
-デプロイスクリプトは認証・アカウント・証明書を確認後、3作品をビルドし、Terraformの初期化・検証・plan保存・そのplanのapplyを実行します。初回はCloudFrontの作成とDNS反映に数分かかります。DNSレコードが既存の場合は上書きせずエラーにします。公開ゾーンの既定値は`kupac.org`です。`dev.kupac.org`が別ゾーンとして委任されている場合は`TF_VAR_dns_zone_name=dev.kupac.org npm run deploy`で指定してください。
+デプロイスクリプトは認証・アカウント・証明書を確認後、5作品をビルドし、Terraformの初期化・検証・plan保存・そのplanのapplyを実行します。初回はCloudFrontの作成とDNS反映に数分かかります。DNSレコードが既存の場合は上書きせずエラーにします。公開ゾーンの既定値は`kupac.org`です。`dev.kupac.org`が別ゾーンとして委任されている場合は`TF_VAR_dns_zone_name=dev.kupac.org npm run deploy`で指定してください。
 
 ハッシュ付きアセットを先にアップロードし、最後に`index.html`を更新します。アセットは1年間のimmutableキャッシュ、HTMLは再検証必須です。開いたままの画面が旧アセットを参照できるよう、旧ハッシュのファイルは削除しません。CloudFrontのキャッシュ無効化の完了後に、公開内容を検証します。将来の再デプロイも同じコマンドを使用します。
 
@@ -38,7 +40,7 @@ terraform -chdir=infra output apps
 npm run verify:deployment
 ```
 
-`verify:deployment`には3作品すべての`dist/`が必要です。手元にない場合は`npm run build`で生成してください。公開版と異なるソースからビルドした場合はファイル不一致として失敗します。検証するのはファイル内容・MIME型・キャッシュヘッダー・HTTPS転送・STARFALLの直接アクセスで、ゲームの操作確認は`npm run test:browser`で別に行います（ローカル開発サーバーを使用）。
+`verify:deployment`には5作品すべての`dist/`が必要です。手元にない場合は`npm run build`で生成してください。公開版と異なるソースからビルドした場合はファイル不一致として失敗します。検証するのはファイル内容・MIME型・キャッシュヘッダー・HTTPS転送・STARFALLの直接アクセスで、ゲームの操作確認は`npm run test:browser`で別に行います（ローカル開発サーバーを使用）。
 
 CloudFront Functionは拡張子のないルートを`/index.html`へ内部書き換えします。STARFALLの`/debug`や各チェックポイントへの直接アクセスも有効です。存在しないJS/CSSにはHTMLを返しません。
 
